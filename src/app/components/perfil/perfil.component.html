@@ -1,0 +1,74 @@
+<div class="profile-container">
+  
+  <div class="glass-card">
+
+    <div class="header">
+      <h1>Mi Perfil</h1>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <p>Cargando datos...</p>
+    </div>
+
+    <div *ngIf="!loading">
+      
+      <div class="avatar-section">
+        <div class="avatar-circle">
+          <span class="avatar-iniciales">{{ iniciales }}</span>
+        </div>
+        <h2 class="nombre">{{ usuario.nombre }}</h2>
+        <p class="desde">Miembro Activo</p>
+      </div>
+
+      <div class="input-group">
+        <label>Nombre Completo</label>
+        <input class="input-field readonly" [value]="usuario.nombre" readonly>
+      </div>
+
+      <div class="input-group">
+        <label>Correo Electrónico</label>
+        <input class="input-field readonly" [value]="usuario.email" readonly>
+      </div>
+
+      <div class="double">
+        <div class="input-group">
+          <label>Edad</label>
+          <input class="input-field readonly center" [value]="usuario.edad + ' años'" readonly>
+        </div>
+
+        <div class="input-group">
+          <label>Género</label>
+          <input class="input-field readonly center" [value]="usuario.genre" readonly>
+        </div>
+      </div>
+
+      <button class="action-btn settings-btn">
+        ⚙️ Configuración
+      </button>
+
+      <button class="action-btn logout-btn" (click)="cerrarSesion()">
+        🚪 Cerrar Sesión
+      </button>
+      
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <nav class="bottom-nav">
+
+    <a routerLink="/meditaciones" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">🧘</span> <span class="nav-label">Meditar</span>
+    </a>
+    <a routerLink="/rutinas" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">🍃</span> <span class="nav-label">Rutinas</span>
+    </a>
+      <a routerLink="/agenda" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">📅</span> <span class="nav-label">Agenda</span>
+    </a>
+    <a routerLink="/perfil" routerLinkActive="active" class="nav-item">
+      <span class="nav-icon">👤</span> <span class="nav-label">Perfil</span>
+    </a>
+  </nav>
+
+</div>
